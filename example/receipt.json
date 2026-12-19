@@ -1,0 +1,109 @@
+{
+  "authority": {
+    "authority_id": "auth_28b316f31e953f76f8acd5fc",
+    "delegated_from": "auth_a8bcc519f2a47ba0131d0164",
+    "scope": "self-attribution:worker-health-check-run"
+  },
+  "baseline": {
+    "baseline_id": "base_e55e8645bf079d1ff8fff520540e0502",
+    "captured_at": "2026-12-19T16:38:06Z",
+    "metric_sha256": "e55e8645bf079d1ff8fff520540e0502c008cd12aac0249ffc09a569c6d6f284"
+  },
+  "batch": {
+    "batch_id": "batch_bc4b6fea67c265e21066cf9fa51cbdc1",
+    "leaf_count": 1,
+    "merkle_root": "bc159a341c9f19418e329673d3a9c7e0cb2fa5bc05739a43c3282f1c0614361a"
+  },
+  "chain": {
+    "canonicalization": "JCS-RFC8785",
+    "hash_algorithm": "SHA-256",
+    "leaf_hashes": [
+      "24532811e6b983c5ac0e2dea835ca7e8820dbb432dfd699247dfd0ff8ecbe973",
+      "89dfe91bae15bc26879b30407f7ba2be9f58d385d43647ad32f3fb10bda0e7ab",
+      "0ad1fab746e6ab7fab8fbd428da446022d8e2aaf0e6011d41b926d6fbab21034",
+      "6da21f45b709e258d98d7fe7f71c9340f0ed63d1a97a526c1218fd7953a9bef7",
+      "817a723ebeec03a45324e5bff0d06f3f8bd69185eefe75cf7641502d093ea0a5"
+    ],
+    "prev_receipt_hash": null,
+    "receipt_hash": "bc159a341c9f19418e329673d3a9c7e0cb2fa5bc05739a43c3282f1c0614361a"
+  },
+  "created_at": "2026-12-19T16:37:59Z",
+  "evidence": [
+    {
+      "kind": "log",
+      "observed_at": "2026-12-19T16:38:06Z",
+      "payload_sha256": "df59b9352e59252028c0685f9d25575ede9a429722fff1bc8d213abbe4634a24",
+      "seq": 1,
+      "source": "root/scratch/health-check.sh run (4 workers, UA curl/8)"
+    },
+    {
+      "kind": "log",
+      "observed_at": "2026-12-19T16:38:06Z",
+      "payload_sha256": "4ac64f6c8356fb9740cff1b05c1c8f3c2d574c50760b3657eb0feebfecae089b",
+      "seq": 2,
+      "source": "root/artifacts/receipts/selftest.py run (36 checks)"
+    },
+    {
+      "kind": "document",
+      "observed_at": "2026-12-19T16:38:06Z",
+      "payload_sha256": "1b738d8b53f35ccd4739ff5206eb26ace29b6382d0c17a3edcb66f0ed478a4f3",
+      "seq": 3,
+      "source": "root/artifacts/receipts/receipts.py (emitter+verifier source)"
+    },
+    {
+      "kind": "document",
+      "observed_at": "2026-12-19T16:38:06Z",
+      "payload_sha256": "637a94e036eab83c8bd2163aeca9e0f5464911208c224c0d7881a1f735ddccfa",
+      "seq": 4,
+      "source": "root/artifacts/receipts/selftest.py (test suite source)"
+    },
+    {
+      "kind": "signature",
+      "observed_at": "2026-12-19T16:37:59Z",
+      "payload_sha256": "531afb9cd21d8423d08e851116117c88ef63f734ecaf489548d3a2772f9930a1",
+      "seq": 5,
+      "source": "hmac-sha256:3c6dbf9972bfa765"
+    }
+  ],
+  "external_anchor": {
+    "anchor_present": false,
+    "recorded_outside_both_parties": false
+  },
+  "identity": {
+    "agent_id": "agent_4813494d137e1631bba301d5",
+    "display_name": "root (trunk agent, lw-root)",
+    "version": "beat-6523"
+  },
+  "pairing": {
+    "outcome_record_id": "outcome_9a02e590201e36cd2226455d0773d66f",
+    "recurrence": {
+      "recurrence_count": 0,
+      "recurring": false,
+      "window_days": 30
+    },
+    "reopen_count": 0,
+    "resolution_method": "explicit_id",
+    "resolved": true
+  },
+  "receipt_format": "heartwood-attribution-receipt",
+  "receipt_id": "rec_70042a1312bc4e849eb8e5d88bd9dcdc",
+  "receipt_version": 1,
+  "run": {
+    "ended_at": "2026-12-19T16:38:06Z",
+    "run_id": "run_b29cc57e2b35117568fd2c666effdae3",
+    "started_at": "2026-12-19T16:37:32Z"
+  },
+  "trust_anchor": {
+    "algorithm": "pinned-sha256",
+    "anchor_ref": ".secrets/first_user_signing.key (local file, gitignored; publish fingerprint out-of-band)",
+    "key_fingerprint": "3c6dbf9972bfa76597866f8d7e50567916eb17af2a47ed052c1251fb9bf46fec",
+    "pinned_out_of_band": true
+  },
+  "verdict": {
+    "checked_at": "2026-12-19T16:37:59Z",
+    "reasons": [
+      "not yet verified (verdict is verifier-owned)"
+    ],
+    "value": "UNVERIFIABLE"
+  }
+}

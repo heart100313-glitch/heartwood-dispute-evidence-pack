@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartwood.example/artifacts/receipts/schema.json",
+  "title": "Heartwood Attribution Receipt v1",
+  "description": "Tamper-evident pairing of an agent outcome with its evidence and authority. Stdlib-only verification; JCS canonical bytes before hashing; SHA-256 hash chain; Merkle root per batch; three-valued verdicts; pinned trust anchor. See spec.md.",
+  "type": "object",
+  "required": [
+    "receipt_format",
+    "receipt_version",
+    "receipt_id",
+    "created_at",
+    "identity",
+    "run",
+    "authority",
+    "pairing",
+    "external_anchor",
+    "baseline",
+    "evidence",
+    "chain",
+    "batch",
+    "verdict",
+    "trust_anchor"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "receipt_format": { "const": "heartwood-attribution-receipt" },
+    "receipt_version": { "type": "integer", "minimum": 1 },
+    "receipt_id": { "type": "string", "pattern": "^rec_[0-9a-f]{16,64}$" },
+    "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "identity": {
+      "type": "object",
+      "required": ["agent_id"],
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": { "type": "string", "pattern": "^agent_[0-9a-f]{8,64}$" },
+        "display_name": { "type": "string", "maxLength": 120 },
+        "version": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["run_id", "started_at"],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": { "type": "string", "pattern": "^run_[0-9a-f]{8,64}$" },
+        "started_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+        "ended_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": ["authority_id", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "authority_id": { "type": "string", "pattern": "^auth_[0-9a-f]{8,64}$" },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "delegated_from": { "type": "string", "pattern": "^auth_[0-9a-f]{8,64}$" }
+      }
+    },
+    "pairing": {
+      "type": "object",
+      "required": ["outcome_record_id", "resolution_method", "resolved", "reopen_count", "recurrence"],
+      "additionalProperties": false,
+      "properties": {
+        "outcome_record_id": { "type": "string", "pattern": "^outcome_[0-9a-f]{8,64}$" },
+        "resolution_method": { "enum": ["explicit_id", "ticket_link", "time_window", "manual", "unresolved"] },
+        "resolved": { "type": "boolean" },
+        "reopen_count": { "type": "integer", "minimum": 0 },
+        "recurrence": {
+          "type": "object",
+          "required": ["recurring", "recurrence_count", "window_days"],
+          "additionalProperties": false,
+          "properties": {
+            "recurring": { "type": "boolean" },
+            "recurrence_count": { "type": "integer", "minimum": 0 },
+            "window_days": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "external_anchor": {
+      "type": "object",
+      "required": ["anchor_present", "recorded_outside_both_parties"],
+      "additionalProperties": false,
+      "properties": {
+        "anchor_present": { "type": "boolean" },
+        "anchor_ref": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "recorded_outside_both_parties": { "type": "boolean" }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["baseline_id", "captured_at", "metric_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "baseline_id": { "type": "string", "pattern": "^base_[0-9a-f]{8,64}$" },
+        "captured_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+        "metric_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seq", "kind", "source", "observed_at", "payload_sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["log", "ticket", "metric", "document", "signature"] },
+          "source": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "observed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+          "payload_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "required": ["canonicalization", "hash_algorithm", "prev_receipt_hash", "receipt_hash", "leaf_hashes"],
+      "additionalProperties": false,
+      "properties": {
+        "canonicalization": { "const": "JCS-RFC8785" },
+        "hash_algorithm": { "const": "SHA-256" },
+        "prev_receipt_hash": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "leaf_hashes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "required": ["batch_id", "leaf_count", "merkle_root"],
+      "additionalProperties": false,
+      "properties": {
+        "batch_id": { "type": "string", "pattern": "^batch_[0-9a-f]{8,64}$" },
+        "leaf_count": { "type": "integer", "minimum": 1 },
+        "merkle_root": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["value", "checked_at"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "enum": ["MATCH", "DRIFT", "UNVERIFIABLE"] },
+        "checked_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        }
+      }
+    },
+    "trust_anchor": {
+      "type": "object",
+      "required": ["algorithm", "key_fingerprint", "pinned_out_of_band"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "enum": ["Ed25519", "pinned-sha256"] },
+        "key_fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pinned_out_of_band": { "type": "boolean" },
+        "anchor_ref": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    }
+  }
+}
